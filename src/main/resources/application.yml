@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: inventory-api
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:inventory}
+    username: ${DB_USER:inventory}
+    password: ${DB_PASSWORD:inventory}
+    # Fail fast when PostgreSQL is not ready (no connection retries).
+    hikari:
+      connection-timeout: 5000
+      initialization-fail-timeout: 1
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+server:
+  port: 8080
+
+logging:
+  level:
+    org.hibernate.SQL: warn

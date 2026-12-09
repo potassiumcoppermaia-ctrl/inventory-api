@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: inventory-postgres
+    environment:
+      POSTGRES_DB: inventory
+      POSTGRES_USER: inventory
+      POSTGRES_PASSWORD: inventory
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    # Intentionally constrained so first-time init is slow.
+    cpus: 0.5
+    mem_limit: 256m
+    # No healthcheck — container "start" does not mean PostgreSQL is ready.
+
+  app:
+    build: .
+    container_name: inventory-app
+    ports:
+      - "8080:8080"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: inventory
+      DB_USER: inventory
+      DB_PASSWORD: inventory
+    # Basic depends_on only — no condition: service_healthy.
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
