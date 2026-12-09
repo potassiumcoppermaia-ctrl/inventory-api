@@ -20,9 +20,3 @@ jobs:
 
       - name: Run tests
         run: ./gradlew test --no-daemon
-
-      - name: Build application
-        run: ./gradlew bootJar --no-daemon
-
-      - name: Build Docker image
-        run: docker build -t inventory-api:ci .
