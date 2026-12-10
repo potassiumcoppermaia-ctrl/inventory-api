@@ -3,9 +3,12 @@ WORKDIR /workspace
 
 COPY gradlew settings.gradle build.gradle gradle.properties ./
 COPY gradle ./gradle
-COPY src ./src
 
-RUN chmod +x gradlew && ./gradlew bootJar --no-daemon -x test
+# Cache dependencies in their own layer so source-only changes rebuild faster.
+RUN chmod +x gradlew && ./gradlew dependencies --no-daemon
+
+COPY src ./src
+RUN ./gradlew bootJar --no-daemon -x test
 
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
